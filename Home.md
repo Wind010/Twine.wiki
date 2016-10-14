@@ -60,7 +60,8 @@ Below is a sample MSBuild project which has been updated to use the Twine props,
 ```
 
 **<Import Project="$(BranchRoot)\Build\MSBuild\Props\Twine.Environment.props" />**
-This imports the global properties.  These properties are used by all common targets and settings.  BranchRoot in this case is an environment variable to the root of your branch.  For example, when you have the following branch mapped locally:  SET BranchRoot = "C:\TFS\Main".  Depending on your needs, the Build folder can be centralized to your entire source tree or each branch can have their own settings.
+This imports the global properties.  These properties are used by all common targets and settings.  BranchRoot in this case is an environment variable to the root of your branch.  For example, when you have the following branch mapped locally:  SET BranchRoot = "C:\TFS\Main".  Depending on your needs, the Build folder can be centralized to your entire source tree or each branch can have their own settings.  You also have the option of referencing the Twine.Environment.Props directly if your Twine is centralized and not branch specific.  You just have to make sure everyone is mapping their TFS or GIT repo consistently.  If you do decide to use BranchRoot, this project will make working out of multiple branches easier:
+https://github.com/Wind010/BranchSwitcher
 
 ```xml
 <Import Project="$(SettingsPath)\Twine.Core.Build.Settings" />
@@ -76,3 +77,5 @@ This is the common assembly info which contains all the common attributes for th
 <Import Project="$(TargetsPath)\Twine.Common.targets" />
 ```
 This is the location or file to inject your common targets.  These can range from after build copies to code signing.  Perhaps you are missing dependencies in your web publish?  This is the location to add a custom target to resolve those references.
+
+
